@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JMN AG</title>
+<meta name="description" content="JMN AG, Zurich, Switzerland: textile trading, printing, embroidery and textile finishing.">
+<meta name="theme-color" content="#0b2a5b">
+<style>
+  :root {
+    --navy: #0b2a5b;
+    --blue: #1f5fbf;
+    --ink: #13213a;
+    --muted: #6b7a90;
+    --line: #dfe6f0;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  html:lang(ja) body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  html:lang(zh) body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif;
+    line-height: 1.8;
+  }
+  .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 32px; }
+
+  header .wrap { padding-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 7px;
+    background: var(--navy); color: var(--white);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 12px; letter-spacing: 0.04em;
+  }
+  .logo-text { font-weight: 700; font-size: 16px; letter-spacing: 0.08em; color: var(--navy); }
+
+  .lang { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .lang button {
+    font: inherit; font-size: 13px; color: var(--muted);
+    background: none; border: 1px solid transparent; border-radius: 6px;
+    padding: 4px 9px; cursor: pointer;
+  }
+  .lang button:hover { color: var(--navy); }
+  .lang button[aria-pressed="true"] { color: var(--navy); border-color: var(--line); font-weight: 600; }
+
+  main { flex: 1; }
+  .intro { padding: 16vh 0 0; }
+  .place {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 22px;
+  }
+  .statement {
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.45;
+    color: var(--navy);
+    max-width: 30ch;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  html:lang(ja) .statement, html:lang(zh) .statement { max-width: 21em; letter-spacing: 0; line-height: 1.6; }
+  html:lang(ja) .place, html:lang(zh) .place { letter-spacing: 0.08em; }
+
+  .block { margin-top: 80px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+  .block h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  html:lang(ja) .block h2, html:lang(zh) .block h2 { letter-spacing: 0.04em; font-size: 14px; }
+  .block p { font-size: 16.5px; color: #44536b; max-width: 52ch; }
+  .block p + p { margin-top: 12px; }
+  .block a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .block a:hover { color: var(--blue); border-color: var(--blue); }
+
+  table.profile { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.profile th, table.profile td { text-align: left; vertical-align: top; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  table.profile tr:first-child th, table.profile tr:first-child td { padding-top: 2px; }
+  table.profile th { width: 38%; font-weight: 500; color: var(--muted); padding-right: 20px; }
+  table.profile td { color: var(--ink); }
+
+  footer { margin-top: 110px; background: var(--navy); color: #b9c6dc; font-size: 13px; }
+  footer .wrap { padding-top: 32px; padding-bottom: 32px; }
+  details summary { cursor: pointer; list-style: none; color: #dfe7f3; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:hover { color: var(--white); }
+  .legal {
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14);
+    line-height: 1.75; max-width: 70ch;
+  }
+  .legal p + p { margin-top: 10px; }
+  .legal strong { color: var(--white); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 22px; }
+    header .wrap { flex-direction: column; align-items: flex-start; }
+    .lang { justify-content: flex-start; margin-left: -9px; }
+    .block { grid-template-columns: 1fr; gap: 10px; margin-top: 56px; }
+    .intro { padding-top: 10vh; }
+    table.profile th, table.profile td { display: block; width: 100%; border: 0; padding: 0; }
+    table.profile th { padding-top: 12px; font-size: 13px; }
+    table.profile td { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo-mark">JMN</span>
+      <span class="logo-text">JMN AG</span>
+    </div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <div class="place" data-i18n="place">Zurich, Switzerland</div>
+      <p class="statement" data-i18n="statement">JMN AG is a Swiss textile company. We trade in textiles and offer complete textile finishing, including printing and embroidery, in our own workshop.</p>
+    </section>
+
+    <section class="block">
+      <h2 data-i18n="dist_h">For brands and manufacturers</h2>
+      <div>
+        <p data-i18n="dist_1">We would like to represent high-quality apparel brands in Switzerland and Europe.</p>
+        <p><span data-i18n="dist_2">If you are interested in working with us, we look forward to hearing from you:</span> <a href="mailto:supplier@jmnag.ch">supplier@jmnag.ch</a></p>
+        <p data-i18n="dist_3">We correspond in English and German.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-i18n="sup_h">Suppliers</h2>
+      <div>
+        <p data-i18n="sup_1">We work with a small number of suppliers for fabrics, textile blanks and materials, and we value long-term cooperation.</p>
+        <p><span data-i18n="sup_2">Enquiries and offers:</span> <a href="mailto:supplier@jmnag.ch">supplier@jmnag.ch</a></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 data-i18n="prof_h">Company profile</h2>
+      <div>
+        <table class="profile">
+          <tr><th data-i18n="k_company">Company</th><td>JMN AG</td></tr>
+          <tr><th data-i18n="k_form">Legal form</th><td data-i18n="v_form">Stock corporation (AG) under Swiss law</td></tr>
+          <tr><th data-i18n="k_est">Established</th><td data-i18n="v_est">October 2026</td></tr>
+          <tr><th data-i18n="k_cap">Share capital</th><td data-i18n="v_cap">CHF 100,000</td></tr>
+          <tr><th data-i18n="k_bus">Business</th><td data-i18n="v_bus">Textile trading (import and distribution), printing, embroidery and textile finishing</td></tr>
+          <tr><th data-i18n="k_board">Board of Directors</th><td>Julian Werner Lemm</td></tr>
+          <tr><th data-i18n="k_mgmt">Management</th><td>Michèle Nathalie Decorvet</td></tr>
+          <tr><th data-i18n="k_addr">Address</th><td data-i18n="v_addr">Lehenstrasse 64, 8037 Zürich, Switzerland</td></tr>
+          <tr><th data-i18n="k_uid">Company ID</th><td data-i18n="v_uid">CHE-228.234.847 (Commercial Register of the Canton of Zurich)</td></tr>
+          <tr><th data-i18n="k_contact">Contact</th><td><a href="mailto:info@jmnag.ch">info@jmnag.ch</a></td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details>
+      <summary data-i18n="imp_h">Legal notice</summary>
+      <div class="legal" data-i18n="imp_body">
+        <p><strong>JMN AG</strong><br>Lehenstrasse 64<br>8037 Zürich<br>Switzerland</p>
+        <p>E-mail: info@jmnag.ch</p>
+        <p>Board of Directors: Julian Werner Lemm<br>Management: Michèle Nathalie Decorvet</p>
+        <p>Commercial Register of the Canton of Zurich<br>Company ID (UID): CHE-228.234.847</p>
+      </div>
+    </details>
+    <details style="margin-top:12px">
+      <summary data-i18n="priv_h">Privacy</summary>
+      <div class="legal" data-i18n="priv_body">
+        <p>This website does not use cookies, tracking or analytics tools and does not collect personal data. When you contact us by e-mail, we process your data solely to handle your enquiry.</p>
+        <p>Controller under the Swiss Federal Act on Data Protection (FADP): JMN AG, Lehenstrasse 64, 8037 Zürich, Switzerland, info@jmnag.ch. You have the right to request access to, correction or deletion of your personal data. You may also contact the Federal Data Protection and Information Commissioner (FDPIC).</p>
+        <p>Hosting: GitHub Pages, provided by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit this website, the hosting provider may process technical access data (e.g. IP address) in server logs, which may involve a transfer of data to the USA.</p>
+      </div>
+    </details>
+    <p style="margin-top:20px">© 2026 JMN AG</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    en: {
+      place: "Zurich, Switzerland",
+      statement: "JMN AG is a Swiss textile company. We trade in textiles and offer complete textile finishing, including printing and embroidery, in our own workshop.",
+      dist_h: "For brands and manufacturers",
+      dist_1: "We would like to represent high-quality apparel brands in Switzerland and Europe.",
+      dist_2: "If you are interested in working with us, we look forward to hearing from you:",
+      dist_3: "We correspond in English and German.",
+      sup_h: "Suppliers",
+      sup_1: "We work with a small number of suppliers for fabrics, textile blanks and materials, and we value long-term cooperation.",
+      sup_2: "Enquiries and offers:",
+      prof_h: "Company profile",
+      k_company: "Company", k_form: "Legal form", k_est: "Established", k_cap: "Share capital",
+      k_bus: "Business", k_board: "Board of Directors", k_mgmt: "Management", k_addr: "Address",
+      k_uid: "Company ID", k_contact: "Contact",
+      v_form: "Stock corporation (AG) under Swiss law",
+      v_est: "October 2026",
+      v_cap: "CHF 100,000",
+      v_bus: "Textile trading (import and distribution), printing, embroidery and textile finishing",
+      v_addr: "Lehenstrasse 64, 8037 Zürich, Switzerland",
+      v_uid: "CHE-228.234.847 (Commercial Register of the Canton of Zurich)",
+      imp_h: "Legal notice",
+      imp_body: "<p><strong>JMN AG</strong><br>Lehenstrasse 64<br>8037 Zürich<br>Switzerland</p><p>E-mail: info@jmnag.ch</p><p>Board of Directors: Julian Werner Lemm<br>Management: Michèle Nathalie Decorvet</p><p>Commercial Register of the Canton of Zurich<br>Company ID (UID): CHE-228.234.847</p>",
+      priv_h: "Privacy",
+      priv_body: "<p>This website does not use cookies, tracking or analytics tools and does not collect personal data. When you contact us by e-mail, we process your data solely to handle your enquiry.</p><p>Controller under the Swiss Federal Act on Data Protection (FADP): JMN AG, Lehenstrasse 64, 8037 Zürich, Switzerland, info@jmnag.ch. You have the right to request access to, correction or deletion of your personal data. You may also contact the Federal Data Protection and Information Commissioner (FDPIC).</p><p>Hosting: GitHub Pages, provided by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit this website, the hosting provider may process technical access data (e.g. IP address) in server logs, which may involve a transfer of data to the USA.</p>"
+    },
+    de: {
+      place: "Zürich, Schweiz",
+      statement: "Die JMN AG ist ein Schweizer Textilunternehmen. Wir handeln mit Textilien und bieten die komplette Textilveredelung an, mit Bedruckung und Bestickung in unserer eigenen Werkstatt.",
+      dist_h: "Für Marken und Hersteller",
+      dist_1: "Wir möchten hochwertige Bekleidungsmarken in der Schweiz und in Europa vertreten.",
+      dist_2: "Wenn Sie an einer Zusammenarbeit interessiert sind, freuen wir uns auf Ihre Nachricht:",
+      dist_3: "Wir korrespondieren auf Deutsch und Englisch.",
+      sup_h: "Lieferanten",
+      sup_1: "Wir arbeiten mit wenigen Lieferanten für Stoffe, Textilrohlinge und Materialien zusammen und legen Wert auf eine langfristige Zusammenarbeit.",
+      sup_2: "Anfragen und Angebote:",
+      prof_h: "Firmenprofil",
+      k_company: "Firma", k_form: "Rechtsform", k_est: "Gründung", k_cap: "Aktienkapital",
+      k_bus: "Tätigkeit", k_board: "Verwaltungsrat", k_mgmt: "Geschäftsleitung", k_addr: "Adresse",
+      k_uid: "UID", k_contact: "Kontakt",
+      v_form: "Aktiengesellschaft (AG) nach Schweizer Recht",
+      v_est: "Oktober 2026",
+      v_cap: "CHF 100'000",
+      v_bus: "Textilhandel (Import und Vertrieb), Bedruckung, Bestickung und Textilveredelung",
+      v_addr: "Lehenstrasse 64, 8037 Zürich, Schweiz",
+      v_uid: "CHE-228.234.847 (Handelsregister des Kantons Zürich)",
+      imp_h: "Impressum",
+      imp_body: "<p><strong>JMN AG</strong><br>Lehenstrasse 64<br>8037 Zürich<br>Schweiz</p><p>E-Mail: info@jmnag.ch</p><p>Verwaltungsrat: Julian Werner Lemm<br>Geschäftsleitung: Michèle Nathalie Decorvet</p><p>Handelsregister des Kantons Zürich<br>UID: CHE-228.234.847</p>",
+      priv_h: "Datenschutz",
+      priv_body: "<p>Diese Website verwendet keine Cookies, keine Tracking- oder Analysetools und erhebt keine Personendaten. Wenn Sie uns per E-Mail kontaktieren, bearbeiten wir Ihre Daten ausschliesslich zur Beantwortung Ihrer Anfrage.</p><p>Verantwortlich gemäss dem Schweizer Datenschutzgesetz (DSG): JMN AG, Lehenstrasse 64, 8037 Zürich, Schweiz, info@jmnag.ch. Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Personendaten. Zudem können Sie sich an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden.</p><p>Hosting: GitHub Pages, ein Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Besuch dieser Website kann der Hosting-Anbieter technische Zugriffsdaten (z. B. IP-Adresse) in Server-Logs bearbeiten. Dabei können Daten in die USA übermittelt werden.</p>"
+    },
+    ja: {
+      place: "スイス・チューリッヒ",
+      statement: "JMN AGはスイスの繊維企業です。衣料品・繊維製品の販売に加え、自社工房にてプリントおよび刺繍による繊維加工を一貫して行っています。",
+      dist_h: "ブランド・メーカーの皆様へ",
+      dist_1: "当社は、高品質なアパレルブランドの、スイスおよびヨーロッパにおける販売代理店となることを目指しております。",
+      dist_2: "お取引にご関心をお持ちいただけましたら、ぜひご連絡ください：",
+      dist_3: "英語またはドイツ語にて対応いたします。",
+      sup_h: "仕入先の皆様へ",
+      sup_1: "当社は、生地・無地テキスタイル製品・資材について限られた仕入先様とお取引しており、長期的な信頼関係を大切にしています。",
+      sup_2: "お問い合わせ・お見積り：",
+      prof_h: "会社概要",
+      k_company: "会社名", k_form: "法人形態", k_est: "設立", k_cap: "資本金",
+      k_bus: "事業内容", k_board: "取締役会", k_mgmt: "業務執行責任者", k_addr: "所在地",
+      k_uid: "企業識別番号", k_contact: "連絡先",
+      v_form: "株式会社（スイス法に基づくAG）",
+      v_est: "2026年10月",
+      v_cap: "100,000スイスフラン",
+      v_bus: "衣料品・繊維製品の輸入販売、プリント、刺繍および繊維加工",
+      v_addr: "Lehenstrasse 64, 8037 Zürich, スイス",
+      v_uid: "CHE-228.234.847（チューリッヒ州商業登記簿）",
+      imp_h: "法的表示",
+      imp_body: "<p><strong>JMN AG</strong><br>Lehenstrasse 64<br>8037 Zürich<br>スイス</p><p>メール：info@jmnag.ch</p><p>取締役会：Julian Werner Lemm<br>業務執行責任者：Michèle Nathalie Decorvet</p><p>チューリッヒ州商業登記簿<br>企業識別番号（UID）：CHE-228.234.847</p>",
+      priv_h: "プライバシーポリシー",
+      priv_body: "<p>当ウェブサイトでは、Cookie、トラッキングツールおよびアクセス解析ツールを使用しておらず、個人データを収集していません。メールでお問い合わせいただいた場合、お客様のデータはお問い合わせへの対応のみに使用いたします。</p><p>スイス連邦データ保護法（FADP）に基づく管理者：JMN AG, Lehenstrasse 64, 8037 Zürich, スイス, info@jmnag.ch。お客様は、ご自身の個人データの開示、訂正および削除を請求する権利を有します。また、スイス連邦データ保護・情報コミッショナー（FDPIC）に問い合わせることもできます。</p><p>ホスティング：GitHub Pages（GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA）。本サイトの閲覧時、ホスティング事業者がサーバーログにおいて技術的なアクセスデータ（IPアドレス等）を処理する場合があり、その際にデータが米国へ移転されることがあります。</p>"
+    },
+    zh: {
+      place: "瑞士 · 苏黎世",
+      statement: "JMN AG 是一家瑞士纺织企业。我们从事纺织品贸易，并在自有工坊中提供印花和刺绣等全套纺织品后整理服务。",
+      dist_h: "致品牌与制造商",
+      dist_1: "我们希望在瑞士及欧洲代理优质服装品牌。",
+      dist_2: "如您有意合作，欢迎与我们联系：",
+      dist_3: "我们可使用英语或德语沟通。",
+      sup_h: "供应商",
+      sup_1: "我们与少数面料、纺织坯品及材料供应商合作，重视长期稳定的合作关系。",
+      sup_2: "咨询与报价：",
+      prof_h: "公司概况",
+      k_company: "公司名称", k_form: "公司类型", k_est: "成立时间", k_cap: "注册资本",
+      k_bus: "经营范围", k_board: "董事会", k_mgmt: "管理层", k_addr: "地址",
+      k_uid: "企业识别号", k_contact: "联系方式",
+      v_form: "股份有限公司（依据瑞士法律设立的 AG）",
+      v_est: "2026年10月",
+      v_cap: "100,000 瑞士法郎",
+      v_bus: "纺织品进口与销售、印花、刺绣及纺织品后整理",
+      v_addr: "Lehenstrasse 64, 8037 Zürich, 瑞士",
+      v_uid: "CHE-228.234.847（苏黎世州商业登记处）",
+      imp_h: "法律声明",
+      imp_body: "<p><strong>JMN AG</strong><br>Lehenstrasse 64<br>8037 Zürich<br>瑞士</p><p>电子邮件：info@jmnag.ch</p><p>董事会：Julian Werner Lemm<br>管理层：Michèle Nathalie Decorvet</p><p>苏黎世州商业登记处<br>企业识别号（UID）：CHE-228.234.847</p>",
+      priv_h: "隐私政策",
+      priv_body: "<p>本网站不使用 Cookie、跟踪或分析工具，也不收集任何个人数据。如您通过电子邮件与我们联系，我们仅为处理您的咨询而使用您的数据。</p><p>根据瑞士《联邦数据保护法》（FADP），数据控制者为：JMN AG, Lehenstrasse 64, 8037 Zürich, 瑞士, info@jmnag.ch。您有权查阅、更正或删除您的个人数据，也可联系瑞士联邦数据保护和信息专员（FDPIC）。</p><p>托管服务：GitHub Pages（GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA）。访问本网站时，托管服务商可能会在服务器日志中处理技术访问数据（如 IP 地址），这可能涉及将数据传输至美国。</p>"
+    }
+  };
+
+  var buttons = document.querySelectorAll(".lang button");
+
+  function apply(lang) {
+    if (!T[lang]) lang = "en";
+    var dict = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("jmn-lang", lang); } catch (e) {}
+  }
+
+  function initial() {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q && T[q]) return q;
+    } catch (e) {}
+    try {
+      var saved = localStorage.getItem("jmn-lang");
+      if (saved && T[saved]) return saved;
+    } catch (e) {}
+    var prefs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < prefs.length; i++) {
+      var p = String(prefs[i]).toLowerCase().slice(0, 2);
+      if (T[p]) return p;
+    }
+    return "en";
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+  });
+
+  apply(initial());
+})();
+</script>
+
+</body>
+</html>
